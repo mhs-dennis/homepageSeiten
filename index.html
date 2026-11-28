@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MHS Engineering – Schaltungsentwicklung &amp; Leiterplattendesign</title>
+    <meta name="description" content="MHS Engineering: Schaltplanerstellung, Simulation mit LTspice und ECAD-Leiterplattendesign mit KiCad – von der Idee bis zum fertigen PCB.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <a class="brand" href="index.html" aria-label="MHS Engineering – Startseite">
+            <span class="logo">MHS</span>.engineering
+        </a>
+        <nav class="nav" aria-label="Hauptnavigation">
+            <a href="index.html" aria-current="page">Startseite</a>
+            <a href="leistungen.html">Leistungen</a>
+            <a href="uebermich.html">Über mich</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="Lebenslauf_Dennis_Michaelis.pdf" target="_blank" rel="noopener">Lebenslauf</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero hero-dark">
+        <div class="container">
+            <div>
+                <span class="eyebrow">Hardwareentwicklung</span>
+                <h1>Von der Idee bis zum <span>fertigen PCB</span></h1>
+                <p class="lead">
+                    Ich begleite Unternehmen und Privatkunden bei der Entwicklung zuverlässiger elektronischer Baugruppen.
+                    Mit fundierter Erfahrung in <strong>Schaltplanerstellung</strong>, <strong>Simulation</strong> und
+                    präzisem <strong>ECAD-Design</strong> bringe ich Ihre Hardware schnell und sicher zur Serienreife.
+                </p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="kontakt.html">Projekt anfragen</a>
+                    <a class="btn btn-secondary" href="leistungen.html">Leistungen ansehen</a>
+                </div>
+            </div>
+
+            <!-- 3D-Animation (Higgsfield): Platine dreht sich einmal und wird zum Layout.
+                 Das Video bleibt auf dem letzten Bild stehen. -->
+            <div class="spin" id="spin" role="img"
+                 aria-label="3D-Animation: Die bestückte Steuerplatine dreht sich und geht in die Layout-Ansicht über">
+                <video class="spin-video" id="spinVideo" muted playsinline preload="auto"
+                       poster="picture/layout-poster.jpg" aria-hidden="true">
+                    <source src="picture/layout.mp4" type="video/mp4">
+                </video>
+                <button class="spin-replay" id="spinReplay" type="button" aria-label="Drehung erneut abspielen">↻ Nochmal drehen</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <span class="eyebrow">Schwerpunkte</span>
+            <h2>Was ich für Sie umsetze</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    </div>
+                    <h3>Schaltungsentwicklung</h3>
+                    <p>Durchdachte Schaltpläne als solide Basis für Ihr Produkt.</p>
+                </article>
+                <article class="card">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+                    </div>
+                    <h3>Simulation</h3>
+                    <p>Verifikation mit LTspice – Fehler finden, bevor gefertigt wird.</p>
+                </article>
+                <article class="card">
+                    <div class="icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h4l2 3h6"/></svg>
+                    </div>
+                    <h3>Leiterplattendesign</h3>
+                    <p>Fertigungsgerechte PCB-Layouts mit KiCad – ein- bis mehrlagig.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta">
+                <h2>Sie haben eine Idee für eine Elektronik?</h2>
+                <p>Lassen Sie uns unverbindlich darüber sprechen, wie wir sie gemeinsam umsetzen.</p>
+                <div class="actions" style="justify-content:center">
+                    <a class="btn btn-primary" href="kontakt.html">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <span>© 2026 MHS Engineering</span>
+        <span>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="Lebenslauf_Dennis_Michaelis.pdf" target="_blank" rel="noopener">Lebenslauf</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var box = document.getElementById('spin');
+    var video = document.getElementById('spinVideo');
+    var replay = document.getElementById('spinReplay');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Video bleibt auf dem letzten Bild stehen; "done" blendet nur den Replay-Button ein
+    function showFinal() { box.classList.add('done'); }
+
+    function play() {
+        box.classList.remove('done');
+        video.currentTime = 0;
+        var p = video.play();
+        if (p && p.catch) p.catch(showFinal);   // Autoplay blockiert -> Endbild zeigen
+    }
+
+    video.addEventListener('ended', showFinal);
+    replay.addEventListener('click', play);
+
+    if (reduce) {
+        box.classList.add('done');   // keine Autoplay-Animation, Vorschaubild + Button
+    } else if (video.readyState >= 2) {
+        play();
+    } else {
+        video.addEventListener('canplay', function once() {
+            video.removeEventListener('canplay', once);
+            play();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
