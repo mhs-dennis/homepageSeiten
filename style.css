@@ -718,6 +718,27 @@ main {
     word-break: break-all;
 }
 
+/* ---------- Rechtstexte (Impressum, Datenschutz) ---------- */
+
+.legal .container > * {
+    max-width: 760px;
+}
+
+.legal h2 {
+    font-size: 20px;
+    margin-top: 32px;
+    margin-bottom: 8px;
+}
+
+.legal h2:first-child {
+    margin-top: 0;
+}
+
+.legal p,
+.legal li {
+    font-size: 16px;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
