@@ -255,14 +255,115 @@ main {
     color: #aab3c2;
 }
 
-/* Bildwechsel beim Hover – gleiche Größe, kein Layout-Sprung */
+/* Fett hervorgehobene Kernkompetenzen im Startbereich */
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: clamp(16px, 1.5vw, 18px);
+    margin: -4px 0 18px;
+}
+
+.keywords b {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.hero-dark .keywords b {
+    color: #fff;
+}
+
+.keywords i {
+    font-style: normal;
+    font-weight: 700;
+    color: #5b9bff;
+}
+
+/* ---------- Aufklappbare Karten (Startseite) ---------- */
+
+.hint {
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: -8px;
+}
+
+.card-more {
+    cursor: pointer;
+    align-self: start;
+}
+
+.card-more summary {
+    list-style: none;
+}
+
+.card-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-more summary:focus-visible {
+    outline: 2px solid var(--slate);
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--slate);
+}
+
+.more::after {
+    content: "+";
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--slate-soft);
+    transition: transform 0.2s;
+}
+
+.card-more[open] .more::after {
+    transform: rotate(45deg);
+}
+
+.card-list {
+    margin: 16px 0 0;
+    padding: 16px 0 0 18px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--text);
+    cursor: auto;
+}
+
+.card-list li {
+    margin-bottom: 6px;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--slate);
+    text-decoration: none;
+}
+
+.card-link:hover {
+    color: var(--slate-dark);
+    text-decoration: underline;
+}
+
+/* Bildwechsel beim Hover – randlos, gleiche Größe, kein Layout-Sprung */
 .swap {
     position: relative;
-    aspect-ratio: 700 / 327;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: #fff;
-    box-shadow: var(--shadow);
+    aspect-ratio: 1200 / 664;
+    cursor: pointer;
 }
 
 .swap img {
@@ -271,7 +372,17 @@ main {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: opacity 0.4s ease;
+    mix-blend-mode: multiply;   /* Bild-Weiß verschmilzt mit Seiten-Weiß */
+    /* nur ein schmaler Randstreifen wird ausgeblendet, Beschriftungen bleiben lesbar */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+        linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+            mask-composite: intersect;
+    transition: opacity 0.5s ease;
 }
 
 .swap .swap-hover {
@@ -390,6 +501,89 @@ main {
     height: 24px;
 }
 
+/* ---------- Leistungen: Kernleistung + weitere Leistungen ---------- */
+
+.feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 32px;
+    border-radius: var(--radius);
+    background: var(--bg-alt);
+}
+
+.feature h2 {
+    margin-bottom: 12px;
+}
+
+.feature-img {
+    width: 100%;
+    mix-blend-mode: multiply;   /* weißer Bildhintergrund verschwindet */
+}
+
+.checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.checks li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.checks li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--slate);
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 40px;
+    margin-top: 56px;
+}
+
+.service h3 {
+    margin-bottom: 8px;
+}
+
+.service p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tags span {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--slate-soft);
+    color: var(--slate-dark);
+}
+
+@media (max-width: 820px) {
+    .feature {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        gap: 24px;
+    }
+}
+
 /* ---------- Ablauf ---------- */
 
 .steps {
@@ -443,12 +637,14 @@ main {
     gap: 16px;
 }
 
+/* schlichte Liste ohne Kästen */
 .highlights li {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--slate);
-    border-radius: 10px;
-    padding: 16px 20px;
+    padding: 0;
+}
+
+.highlights strong {
+    display: block;
+    margin-bottom: 2px;
 }
 
 .figure {

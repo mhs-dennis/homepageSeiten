@@ -30,6 +30,7 @@
             <div>
                 <span class="eyebrow">Hardwareentwicklung</span>
                 <h1>Von der Idee bis zum <span>fertigen PCB</span></h1>
+                <p class="keywords"><b>Schaltplanerstellung</b><i aria-hidden="true">·</i><b>Simulation</b><i aria-hidden="true">·</i><b>ECAD-Design</b></p>
                 <p class="lead">
                     Ich begleite Unternehmen und Privatkunden bei der Entwicklung zuverlässiger elektronischer Baugruppen.
                     Mit fundierter Erfahrung in <strong>Schaltplanerstellung</strong>, <strong>Simulation</strong> und
@@ -58,29 +59,61 @@
         <div class="container">
             <span class="eyebrow">Schwerpunkte</span>
             <h2>Was ich für Sie umsetze</h2>
+            <p class="hint">Klicken Sie auf einen Schwerpunkt, um zu sehen, was alles möglich ist.</p>
 
+            <!-- Aufklappbare Karten: Klick zeigt die Möglichkeiten -->
             <div class="cards">
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-                    </div>
-                    <h3>Schaltungsentwicklung</h3>
-                    <p>Durchdachte Schaltpläne als solide Basis für Ihr Produkt.</p>
-                </article>
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
-                    </div>
-                    <h3>Simulation</h3>
-                    <p>Verifikation mit LTspice – Fehler finden, bevor gefertigt wird.</p>
-                </article>
-                <article class="card">
-                    <div class="icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h4l2 3h6"/></svg>
-                    </div>
-                    <h3>Leiterplattendesign</h3>
-                    <p>Fertigungsgerechte PCB-Layouts mit KiCad – ein- bis mehrlagig.</p>
-                </article>
+                <details class="card card-more">
+                    <summary>
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                        </div>
+                        <h3>Schaltplanerstellung</h3>
+                        <p>Durchdachte Schaltpläne als solide Basis für Ihr Produkt.</p>
+                        <span class="more" aria-hidden="true">Was ist möglich?</span>
+                    </summary>
+                    <ul class="card-list">
+                        <li>Schaltungskonzept aus Ihren Anforderungen</li>
+                        <li>Bauteilauswahl mit Blick auf Verfügbarkeit und Kosten</li>
+                        <li>Embedded Hardware, Analog- und Leistungselektronik</li>
+                        <li>Übersichtliche, dokumentierte Schaltpläne in KiCad</li>
+                    </ul>
+                    <a class="card-link" href="leistungen.html">Alle Leistungen →</a>
+                </details>
+                <details class="card card-more">
+                    <summary>
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+                        </div>
+                        <h3>Simulation</h3>
+                        <p>Verifikation mit LTspice – Fehler finden, bevor gefertigt wird.</p>
+                        <span class="more" aria-hidden="true">Was ist möglich?</span>
+                    </summary>
+                    <ul class="card-list">
+                        <li>Funktionsnachweis von Schaltungsteilen vor dem Prototyp</li>
+                        <li>Analyse von Netzteilen, Filtern und Messschaltungen</li>
+                        <li>Toleranz- und Grenzwertbetrachtungen</li>
+                        <li>Auswertung von Simulations- und Testdaten mit Python</li>
+                    </ul>
+                    <a class="card-link" href="leistungen.html">Alle Leistungen →</a>
+                </details>
+                <details class="card card-more">
+                    <summary>
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 8h4l2 3h6"/></svg>
+                        </div>
+                        <h3>ECAD-Design</h3>
+                        <p>Fertigungsgerechte PCB-Layouts mit KiCad – ein- bis mehrlagig.</p>
+                        <span class="more" aria-hidden="true">Was ist möglich?</span>
+                    </summary>
+                    <ul class="card-list">
+                        <li>Layouts von einfachen bis zu komplexen Mehrlagen-Platinen</li>
+                        <li>Fertigungsdaten: Gerber, Bohr- und Bestückungsdaten</li>
+                        <li>Stückliste (BOM) und 3D-Ansicht der Baugruppe</li>
+                        <li>Abstimmung mit Leiterplattenhersteller und Bestücker</li>
+                    </ul>
+                    <a class="card-link" href="leistungen.html">Alle Leistungen →</a>
+                </details>
             </div>
         </div>
     </section>
